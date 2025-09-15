@@ -1,23 +1,47 @@
-alert('Boas vindas mini Jogo de Advinhação');
-let numeroSecreto = 9;
-console.log (numeroSecreto);
-let chute 
+    const numeroSecreto = Math.floor(Math.random()* 100) +1;
+let tentativas = 10;
+let chutes =[]; //Array para salvar os palpites
 
-// enquanto o chute não for igual ao número secreto
-while (chute != numeroSecreto){
+    function verificarChute(){
+        let chute =
+    parseInt(document.getElementById("chuteInput").value);
+    const resultadoDiv= document.getElementById("resultado");
+    const tentativasDiv= document.getElementById("tentativasRestantes");
+    const chutesDiv= document.getElementById("chutesAnteriores");
 
-}
-    chute = prompt (' Escolha um número entre 1 a 100');
-    //se chute for igual ao número secreto
-    if (chute = numeroSecreto){
-        alert (`Isso aí! Você descobriu o número secreto ${numeroSecreto}`);
-    } else {
-        if (chute > numeroSecreto) {
-            alert (`O número secreto é menor que ${chute}`);
-        } else {
-            alert (`o número secreto é maior que ${chute}`);
+        if (isNaN(chute) || chute < 1 || chute > 100){
+            resultadoDiv.innerText = "Digite um número válido entre 1 e 100!";
+            return;
         }
-    }
+        chutes.push(chute);
+        chutesDiv.innerText = "Chutes anteriores:" + chutes.join(",");
+        tentativas--;
+        tentativasDiv.innerText = "Tentativas restantes:"+ tentativas;
+
+        if(chute === numeroSecreto){
+            resultadoDiv.innerText = "Parabéns! Você acertou! O número era" +numeroSecreto;
+            document.getElementById("chuteInput").disabled = true;
+            return;
+        }
+        if (chute > numeroSecreto){
+            resultadoDiv.innerText = "Se chute é maior que o número secreto.";
+            
+        } else {
+            resultadoDiv.innerText = "Seu chute é menor que o número secreto.";
+        }
+        if (tentativas === 0) {
+            resultadoDiv.innerText = "Fim de jogo! O número secreto era" +numeroSecreto;
+            document.getElementById("chuteInput").disabled = true;
+
+            }
+        }
+
+
+
+    
+
+
+
 
 
     
